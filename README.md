@@ -1,8 +1,6 @@
 # OpenRUM Android SDK (`dev.openrum:openrum-android`)
 
-Lightweight, production-ready Android Real User Monitoring (RUM) SDK for [OpenRUM](https://openrum.dev).
-
-> This directory is structured as a standalone multi-module Gradle project so it can be published directly to Maven Central or pushed as the independent `open-rum/openrum-android` repository.
+Lightweight, production-ready Android Real User Monitoring (RUM) SDK for [OpenRUM](https://openrum.dev), published to Maven Central under `dev.openrum`.
 
 ## Modules
 
