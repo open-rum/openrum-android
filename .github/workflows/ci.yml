@@ -20,5 +20,5 @@ jobs:
           gradle-version: "8.11.1"
       - name: Run JVM core tests
         run: gradle :openrum-core:test --stacktrace
-      - name: Run Android & OkHttp unit tests and assemble release AARs
-        run: gradle :openrum-android:testDebugUnitTest :openrum-okhttp:testDebugUnitTest assembleRelease --stacktrace
+      - name: Run Android & OkHttp unit tests, assemble release AARs, and verify Maven packaging
+        run: gradle :openrum-android:testDebugUnitTest :openrum-okhttp:testDebugUnitTest assembleRelease publishToMavenLocal --stacktrace

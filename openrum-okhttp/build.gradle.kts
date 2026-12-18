@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
-    `maven-publish`
+    alias(libs.plugins.vanniktech.maven.publish)
 }
 
 android {
@@ -21,12 +21,6 @@ android {
     kotlinOptions {
         jvmTarget = "1.8"
     }
-
-    publishing {
-        singleVariant("release") {
-            withSourcesJar()
-        }
-    }
 }
 
 dependencies {
@@ -36,17 +30,9 @@ dependencies {
     testImplementation(libs.junit.jupiter)
 }
 
-afterEvaluate {
-    publishing {
-        publications {
-            create<MavenPublication>("release") {
-                from(components["release"])
-                artifactId = "openrum-okhttp"
-                pom {
-                    name.set("OpenRUM OkHttp Integration")
-                    description.set("OkHttp interceptor for OpenRUM Android API monitoring and trace propagation.")
-                }
-            }
-        }
+mavenPublishing {
+    pom {
+        name.set("OpenRUM OkHttp Integration")
+        description.set("OkHttp interceptor for OpenRUM Android API monitoring and trace propagation.")
     }
 }

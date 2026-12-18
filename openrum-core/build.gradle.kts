@@ -1,12 +1,11 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
-    `maven-publish`
+    alias(libs.plugins.vanniktech.maven.publish)
 }
 
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
     targetCompatibility = JavaVersion.VERSION_1_8
-    withSourcesJar()
 }
 
 kotlin {
@@ -25,15 +24,9 @@ tasks.test {
     useJUnitPlatform()
 }
 
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            from(components["java"])
-            artifactId = "openrum-core"
-            pom {
-                name.set("OpenRUM Core")
-                description.set("Pure Kotlin/JVM core protocol and client engine for OpenRUM.")
-            }
-        }
+mavenPublishing {
+    pom {
+        name.set("OpenRUM Core")
+        description.set("Pure Kotlin/JVM core protocol and client engine for OpenRUM.")
     }
 }
